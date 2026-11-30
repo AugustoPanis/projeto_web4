@@ -12,6 +12,8 @@ const messages = {
   RECORD_NOT_FOUND: 'Registro não encontrado.',
   RECORD_IN_USE: 'Este registro está em uso e não pode ser removido.',
   DUPLICATE_CEP: 'Já existe um local cadastrado com esse CEP.',
+  EQUIPMENT_HAS_WORK_ORDERS: 'Este equipamento possui ordens de serviço e não pode ser excluído.',
+  TECHNICIAN_HAS_WORK_ORDERS: 'Este técnico possui ordens de serviço e não pode ser excluído.',
   'auth/invalid-credential': 'E-mail ou senha incorretos.',
   'auth/invalid-email': 'O formato do e-mail informado é inválido.',
   'auth/missing-password': 'Informe a sua senha.',

@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "frontendprojetoweb-67997"
+  },
+  "targets": {
+    "frontendprojetoweb": {
+      "hosting": {
+        "frontendprojetoweb": [
+          "frontendprojetoweb-67997"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

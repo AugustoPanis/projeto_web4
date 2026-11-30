@@ -44,6 +44,8 @@ export const update = async (id, data) => {
 };
 
 export const deleteEquipament = async (id) => {
+        console.log(id);
+
     return await prisma.equipament.delete({
         where: { id },
     });

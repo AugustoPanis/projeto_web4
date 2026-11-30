@@ -1,9 +1,8 @@
 export class ToastView {
-    constructor() {
-        this.container = document.getElementById('toast-container');
-    }
 
     show(message, type = 'error', duration = 4000) {
+                this.container = document.getElementById('toast-container');
+
         const toast = document.createElement('div');
         toast.className = `toast-custom ${type}`;
         toast.setAttribute('role', 'alert');
