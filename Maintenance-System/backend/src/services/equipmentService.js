@@ -1,6 +1,8 @@
 import equipmentRepository from "../repositories/equipmentRepository.js";
 import { AppError } from "../errors/AppError.js";
 import { translateError } from "../errors/translateError.js";
+import { uploadFoto } from './storageService.js';
+
 
 const getAll = async (term) => {
     if (term) {
@@ -9,14 +11,19 @@ const getAll = async (term) => {
     return await equipmentRepository.getAll();
 };
 
-const createEquipament = async (data) => {
+const createEquipament = async (data, file) => {
+    console.log(data);
     try {
         const equipament = {
             ...data,
             acquisitionDate: new Date(data.acquisitionDate),
         };
+        if (file) {
+            equipament.fotoPath = await uploadFoto(file);
+        }
         return await equipmentRepository.create(equipament);
     } catch (error) {
+        console.error(error);
         throw translateError(error);
     }
 };

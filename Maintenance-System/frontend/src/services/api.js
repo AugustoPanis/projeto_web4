@@ -3,22 +3,22 @@ import { ApiError } from '../errors/ApiError.js';
 
 const BASE_URL = 'http://localhost:3000';
 
-
 async function request(endpoint, options = {}) {
   const token = await authService.getToken();
+  const isFormData = options.body instanceof FormData;
 
   const headers = {
-    'Content-Type': 'application/json',
+    ...(!isFormData && { 'Content-Type': 'application/json' }),
     ...(token && { Authorization: `Bearer ${token}` }),
     ...options.headers,
   };
-  
+
   const config = {
     ...options,
     headers,
   };
 
-  if (config.body && typeof config.body === 'object') {
+  if (config.body && typeof config.body === 'object' && !isFormData) {
     config.body = JSON.stringify(config.body);
   }
 

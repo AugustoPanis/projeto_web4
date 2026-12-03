@@ -10,7 +10,7 @@ const getAll = async (req, res) => {
 };
 
 const createEquipament = async (req, res) => {
-    const result = await equipmentService.createEquipament(req.body);
+    const result = await equipmentService.createEquipament(req.body, req.file);
     return res.status(201).json(result);
 };
 

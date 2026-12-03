@@ -1,5 +1,17 @@
 import { api } from './api.js';
 
+function toFormData(equipament) {
+  const formData = new FormData();
+
+  Object.entries(equipament).forEach(([key, value]) => {
+    if (key === 'photo') return;
+    if (value !== null && value !== undefined) formData.append(key, value);
+  });
+
+  if (equipament.photo) formData.append('photo', equipament.photo);
+  return formData;
+}
+
 export const equipmentService = {
 
   async searchEquipment(search) {
@@ -17,7 +29,7 @@ export const equipmentService = {
     return data;
   },
   async createEquipament(equipament) {
-    const data = await api.post('/equipament', equipament);
+    const data = await api.post('/equipament', toFormData(equipament));
     return data;
   },
   async deleteEquipament(id) {
@@ -25,7 +37,7 @@ export const equipmentService = {
     return data;
   }, 
     async putEquipament(id, equipament) {
-    const data = await api.put(`/equipament/${id}`, equipament);
+    const data = await api.put(`/equipament/${id}`, toFormData(equipament));
     return data;
   }, 
 

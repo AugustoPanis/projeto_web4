@@ -11,7 +11,7 @@ export class EquipamentView {
         this.loadLocation = document.getElementById('locationEquipment');
         this.loadCategory = document.getElementById('categoryEquipment');
         this.newEquipament = document.getElementById('newEquipament');
-
+        this.photo = document.getElementById('photo');
     }
 
     newEquipamentButton(handler) {
@@ -30,8 +30,10 @@ export class EquipamentView {
             const local = this.locationEquipment.value;
             const acquisitionDate = this.dateAcquisition.value;
             const category = this.loadCategory.value;
+            const photo = this.photo.files[0] ?? null;
 
-            handler({ name, status, local, acquisitionDate, patrymony, category });
+            handler({ name, status, local, acquisitionDate, patrymony, category, photo });
+            console.log({ photo });
 
         });
     }

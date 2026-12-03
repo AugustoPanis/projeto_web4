@@ -27,6 +27,7 @@ model equipament {
   acquisitionDate DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime  @updatedAt
+  fotoPath String?
   work_orders work_order[]
 }
 
