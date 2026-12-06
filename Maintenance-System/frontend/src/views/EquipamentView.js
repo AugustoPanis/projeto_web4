@@ -12,6 +12,7 @@ export class EquipamentView {
         this.loadCategory = document.getElementById('categoryEquipment');
         this.newEquipament = document.getElementById('newEquipament');
         this.photo = document.getElementById('photo');
+        this.photoPreview = document.getElementById('photoPreview');
     }
 
     newEquipamentButton(handler) {
@@ -72,15 +73,25 @@ export class EquipamentView {
             this.loadCategory.appendChild(options);
         });
     }
+    showPhoto(url) {
+    if (url) {
+        this.photoPreview.src = url;
+        this.photoPreview.classList.remove('d-none');
+    } else {
+        this.photoPreview.removeAttribute('src');
+        this.photoPreview.classList.add('d-none');
+    }
+}
 
     fillForm(equipment) {
+        console.log(equipment);
         this.nameEquipament.value = equipment.name;
         this.statusEquipment.value = equipment.status;
         this.patrymony.value = equipment.patrymony;
         this.locationEquipment.value = equipment.local;
-        this.dateAcquisition.value = equipment.acquisitionDate
-            ? equipment.acquisitionDate.slice(0, 10) : '';;
+        this.dateAcquisition.value = equipment.acquisitionDate.slice(0, 10);
         this.loadCategory.value = equipment.category;
+        this.showPhoto(equipment.fotoUrl);
     }
 
 }

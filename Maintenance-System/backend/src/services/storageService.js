@@ -25,9 +25,3 @@ export const getFotoUrl = async (fotoPath) => {
 
     return data?.signedUrl ?? null;
 };
-
-
-export const deleteFoto = async (fotoPath) => {
-    if (!fotoPath) return;
-    await supabase.storage.from(BUCKET).remove([fotoPath]);
-};

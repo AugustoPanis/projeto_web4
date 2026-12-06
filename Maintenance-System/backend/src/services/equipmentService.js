@@ -1,7 +1,7 @@
 import equipmentRepository from "../repositories/equipmentRepository.js";
 import { AppError } from "../errors/AppError.js";
 import { translateError } from "../errors/translateError.js";
-import { uploadFoto } from './storageService.js';
+import { uploadFoto, getFotoUrl } from './storageService.js';
 
 
 const getAll = async (term) => {
@@ -43,9 +43,6 @@ const deleteEquipament = async (id) => {
     return await equipmentRepository.deleteEquipament(equipamentId);
 };
 
-
-
-
 const getEquipamentById = async (id) => {
     const equipamentId = parseId(id);
 
@@ -56,7 +53,7 @@ const getEquipamentById = async (id) => {
             code: "EQUIPAMENT_NOT_FOUND",
         });
     }
-    return equipament;
+    return { ...equipament, fotoUrl: await getFotoUrl(equipament.fotoPath) };
 };
 
 

@@ -12,8 +12,6 @@ export function errorHandler(err, req, res, next) {
     });
   }
 
-  console.error(error);
-
   return res.status(500).json({
     code: "INTERNAL_ERROR",
     message: "Erro interno do servidor",

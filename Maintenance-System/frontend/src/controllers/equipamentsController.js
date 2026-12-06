@@ -91,7 +91,6 @@ export const equipamentsController = {
       this.modalView.setModalMode(true);
       this.modalView.openModal();
     } catch (err) {
-      console.error(err);
       this.toast.error(getFriendlyErrorMessage(err.code));
     }
   },
