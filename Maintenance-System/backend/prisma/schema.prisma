@@ -33,6 +33,7 @@ model equipament {
 
 model technician {
   id        Int      @id @default(autoincrement())
+  uid       String? @unique 
   name      String
   email     String   @unique
   specialty String

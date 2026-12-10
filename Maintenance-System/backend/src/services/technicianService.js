@@ -1,6 +1,8 @@
 import technicianRepository from "../repositories/technicianRepository.js";
 import { AppError } from "../errors/AppError.js";
 import { translateError } from "../errors/translateError.js";
+import { authAdmin } from '../config/firebaseAdmin.js';
+
 
 const parseId = (value) => {
     const id = Number(value);
@@ -38,9 +40,34 @@ const getTechnicianById = async (id) => {
 
 const createTechnician = async (data) => {
     await ensureEmailAvailable(data.email);
+
+    let firebaseUser = null;
+
     try {
-        return await technicianRepository.create(data);
+        firebaseUser = await authAdmin.createUser({
+            email: data.email,
+            password: data.password,
+        });
+        await authAdmin.setCustomUserClaims(firebaseUser.uid, { role: 'technician' });
+
+        const userToSave = {
+            uid: firebaseUser.uid,
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            specialty: data.specialty,
+        };
+
+        return await technicianRepository.create(userToSave);
+
     } catch (error) {
+        if (firebaseUser?.uid) {
+            try {
+                await authAdmin.deleteUser(firebaseUser.uid);
+            } catch (delErr) {
+                console.error('Falha ao reverter usuário no Firebase:', delErr);
+            }
+        }
         throw translateError(error);
     }
 };
@@ -55,26 +82,32 @@ const getAll = async (term) => {
 const updateTechnician = async (id, data) => {
     const technicianId = parseId(id);
 
-    await getTechnicianById(technicianId);
+    const technician = await getTechnicianById(technicianId);
     await ensureEmailAvailable(data.email, technicianId);
 
-    try {
-        return await technicianRepository.update(technicianId, data);
-    } catch (error) {
-        throw translateError(error);
-    }
+    await authAdmin.updateUser(technician.uid, {
+        email: data.email,
+        password: data.password,
+    });
+        const userToSave = {
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            specialty: data.specialty,
+        };
+
+    return await technicianRepository.update(technicianId, userToSave);
 };
 
 const deleteTechnician = async (id) => {
     const technicianId = parseId(id);
 
-    await getTechnicianById(technicianId);
+    const technician = await getTechnicianById(technicianId);
 
-    try {
-        return await technicianRepository.deleteTechnician(technicianId);
-    } catch (error) {
-        throw translateError(error);
-    }
+    await authAdmin.deleteUser(technician.uid);
+
+    await technicianRepository.deleteTechnician(technicianId);
+
 };
 
 export default {

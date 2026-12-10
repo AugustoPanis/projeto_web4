@@ -11,6 +11,7 @@ export function errorHandler(err, req, res, next) {
       field: error.field,
     });
   }
+  console.error("Erro não tratado:", error);
 
   return res.status(500).json({
     code: "INTERNAL_ERROR",

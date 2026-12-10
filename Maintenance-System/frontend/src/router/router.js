@@ -7,6 +7,7 @@ import { techniciansController } from '../controllers/techniciansController.js';
 import { categoryController } from '../controllers/categoryController.js';
 import { locationController } from '../controllers/locationController.js';
 import { workOrderController } from '../controllers/workOrderController.js';
+import { getRole } from '../services/session.js';
 
 
 const routes = {
@@ -15,7 +16,7 @@ const routes = {
     controller: loginController,
     public: true
   },
-    '/equipment': {
+  '/equipment': {
     page: './pages/equipaments/equipaments.html',
     controller: equipamentsController,
     public: false
@@ -57,6 +58,7 @@ const routes = {
   }
 };
 
+
 export async function router() {
 
   const path = window.location.pathname;
@@ -69,15 +71,23 @@ export async function router() {
 
   const user = await route.controller.checkAuth();
 
-  // if (!route.public && !user) {
-  //   navigate('/login', true);
-  //   return;
-  // }
+  if (!route.public && !user) {
+    navigate('/login', true);
+    return;
+  }
 
-  // if (route.public && user) {
-  //   navigate('/dashboard', true);
-  //   return;
-  // }
+  const role = user ? await getRole(user) : null;
+  const home = role === 'technician' ? '/work-order' : '/dashboard';
+
+  if (route.public && user) {
+    navigate('/dashboard', true);
+    return;
+  }
+
+  if (role === 'technician' && !['/work-order'].includes(path)) {
+    navigate(home, true);
+    return;
+  }
 
   const response = await fetch(route.page);
   const html = await response.text();

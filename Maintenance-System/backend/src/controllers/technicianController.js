@@ -9,7 +9,6 @@ const getAll = async (req, res) => {
 };
 
 const createTechnician = async (req, res) => {
-    console.log(req.body);
     const result = await technicianService.createTechnician(req.body);
     return res.status(201).json(result);
 };

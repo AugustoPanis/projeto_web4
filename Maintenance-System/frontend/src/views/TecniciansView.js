@@ -7,6 +7,7 @@ export class TechniciansView {
         this.phone = document.getElementById('phone');
         this.saveTecnician = document.getElementById('save');
         this.newTecnicianButton = document.getElementById('newTecnician');
+        this.password = document.getElementById('password');
     }
     newTechnicianButton(handler) {
         this.newTecnicianButton.addEventListener('click', (execute) => {
@@ -22,8 +23,9 @@ export class TechniciansView {
             const email = this.email.value;
             const specialty = this.specialty.value;
             const phone = this.phone.value;
+            const password = this.password.value;
 
-            handler({ name, email, specialty, phone });
+            handler({ name, email, specialty, phone, password });
         });
     }
 
