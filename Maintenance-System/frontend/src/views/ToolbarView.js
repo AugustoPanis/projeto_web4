@@ -14,7 +14,7 @@ export class ToolbarView {
     }
 
     bindDeleteClick(handler) {
-        this.deleteButton.addEventListener('click', handler);
+        this.deleteButton?.addEventListener('click', handler);
     }
 
     bindEditClick(handler) {

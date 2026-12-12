@@ -7,8 +7,6 @@ import { techniciansController } from '../controllers/techniciansController.js';
 import { categoryController } from '../controllers/categoryController.js';
 import { locationController } from '../controllers/locationController.js';
 import { workOrderController } from '../controllers/workOrderController.js';
-import { getRole } from '../services/session.js';
-
 
 const routes = {
   '/login': {
@@ -24,7 +22,7 @@ const routes = {
   '/technicians': {
     page: './pages/technicians/technicians.html',
     controller: techniciansController,
-    public: true
+    public: false
   },
   '/register': {
     page: './pages/register/register.html',
@@ -58,6 +56,11 @@ const routes = {
   }
 };
 
+async function getRole(user) {
+  const { claims } = await user.getIdTokenResult();
+  return claims.role || null;
+}
+
 
 export async function router() {
 
@@ -85,13 +88,17 @@ export async function router() {
   }
 
   if (role === 'technician' && !['/work-order'].includes(path)) {
-    navigate(home, true);
+    navigate('/work-order', true);
     return;
   }
 
   const response = await fetch(route.page);
   const html = await response.text();
   document.getElementById('app').innerHTML = html;
+
+  if (role === 'technician') {
+    document.querySelectorAll('[data-hide-for="technician"]').forEach((el) => el.remove());
+  }
 
   route.controller.init();
 }

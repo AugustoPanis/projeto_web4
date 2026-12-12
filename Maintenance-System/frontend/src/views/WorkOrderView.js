@@ -12,14 +12,14 @@ export class WorkOrderView {
 
     }
     newWorkOrderButton(handler) {
-        this.newWorkOrder.addEventListener('click', (execute) => {
+        this.newWorkOrder?.addEventListener('click', (execute) => {
             execute.preventDefault();
             handler();
         });
     }
 
     createWorkOrder(handler) {
-        this.saveEquipament.addEventListener('click', (execute) => {
+        this.saveEquipament?.addEventListener('click', (execute) => {
             execute.preventDefault();
             const description = this.description.value;
             const equipament_id = this.equipament.value;
