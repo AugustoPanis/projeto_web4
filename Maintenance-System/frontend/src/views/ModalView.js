@@ -46,6 +46,7 @@ export class ModalView {
 
     setModalMode(isEditing) {
         this.modalTitle.textContent = isEditing ? 'Editar' : 'Novo';
+    if (this.save) {
         this.save.textContent = isEditing ? 'Atualizar' : 'Salvar';
-    }
+    }    }
 }

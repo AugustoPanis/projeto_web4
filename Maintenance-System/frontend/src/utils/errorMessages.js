@@ -1,6 +1,6 @@
 const messages = {
   NETWORK_ERROR: 'Não foi possível conectar ao servidor.',
-  EMAIL_ALREADY_IN_USE: 'Este e-mail já está sendo utilizado por outra conta.',
+  EMAIL_ALREADY_IN_USE: 'E-mail ou senha já cadastrado.',
   INVALID_EMAIL: 'O formato do e-mail informado é inválido.',
   WEAK_PASSWORD: 'A senha é muito fraca. Use pelo menos 6 caracteres.',
   DUPLICATE_CPF_OR_EMAIL: 'Este CPF ou e-mail já está cadastrado no sistema.',
@@ -8,7 +8,6 @@ const messages = {
   DUPLICATE_PATRIMONY: 'Já existe um equipamento com esse patrimônio.',
   DUPLICATE_LOCATION: 'Já existe um local com essa descrição.',
   DUPLICATE_RECORD: 'Este registro já está cadastrado.',
-  EMAIL_ALREADY_IN_USE: 'Este e-mail já está cadastrado.',
   RECORD_NOT_FOUND: 'Registro não encontrado.',
   RECORD_IN_USE: 'Este registro está em uso e não pode ser removido.',
   DUPLICATE_CEP: 'Já existe um local cadastrado com esse CEP.',

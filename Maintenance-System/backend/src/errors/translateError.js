@@ -5,7 +5,7 @@ export const translateError = (error) => {
 
   switch (error.code) {
     case "auth/email-already-exists":
-      return new AppError("E-mail já cadastrado", { statusCode: 409, code: "EMAIL_ALREADY_IN_USE", field: "email" });
+      return new AppError("E-mail ou senha já cadastrado", { statusCode: 409, code: "EMAIL_ALREADY_IN_USE", field: "email" });
     case "auth/invalid-email":
       return new AppError("E-mail inválido", { statusCode: 400, code: "INVALID_EMAIL", field: "email" });
     case "auth/invalid-password":

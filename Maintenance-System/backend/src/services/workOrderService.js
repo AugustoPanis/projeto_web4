@@ -25,6 +25,7 @@ const existingDescription = async (description, currentId = null) => {
 
 const getById = async (id) => {
     const workOrderId = parseId(id);
+    console.log("Fetching work order with ID:", workOrderId); // Debugging log
 
     const workOrder = await workOrderRepository.getById(workOrderId);
     if (!workOrder) {

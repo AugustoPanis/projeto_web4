@@ -1,7 +1,7 @@
 import { authService } from "./authService";
 import { ApiError } from '../errors/ApiError.js';
 
-const BASE_URL = 'https://projeto-web4.onrender.com';
+const BASE_URL = 'http://localhost:3000';
 
 async function request(endpoint, options = {}) {
   const token = await authService.getToken();

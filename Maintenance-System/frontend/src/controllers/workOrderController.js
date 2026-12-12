@@ -90,7 +90,7 @@ export const workOrderController = {
       this.modalView.setModalMode(true);
       this.modalView.openModal();
     } catch (err) {
-      console.log(err);
+      console.error(err);
       this.toast.error(getFriendlyErrorMessage(err.code));
     }
   },
